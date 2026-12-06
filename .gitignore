@@ -1,0 +1,12 @@
+# Ignore all root-level dotfiles and dotdirectories by default
+/.*
+# Exceptions we want to track
+!/.editorconfig
+!/.clang-format
+!/.clang-tidy
+!/.gitignore
+
+# Xmake build artifacts
+/.xmake
+/build
+/compile_commands.json
