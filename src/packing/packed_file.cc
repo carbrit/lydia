@@ -14,7 +14,7 @@
 
 namespace {
 
-std::optional<std::span<const std::byte>> FindPEResourceSpan(
+[[nodiscard]] std::optional<std::span<const std::byte>> FindPEResourceSpan(
     const std::wstring& name) {
   HMODULE module = GetModuleHandle(nullptr);
   if (!module) {
