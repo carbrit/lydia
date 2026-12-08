@@ -5,6 +5,10 @@
 
 #include <windows.h>
 
+#include <cstddef>
+#include <span>
+#include <string>
+
 namespace lydia::base {
 
 bool WriteOrOverwriteFile(const std::wstring& path,
