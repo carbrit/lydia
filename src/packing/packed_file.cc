@@ -40,7 +40,7 @@ namespace lydia::packing {
 
 std::optional<PackedFile> PackedFile::Load(const std::wstring& name) {
   std::optional<std::span<const std::byte>> payload = FindPEResourceSpan(name);
-  if (!payload.has_value()) {
+  if (!payload) {
     return std::nullopt;
   }
 

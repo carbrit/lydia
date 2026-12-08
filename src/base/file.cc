@@ -7,12 +7,13 @@
 
 namespace lydia::base {
 
-[[nodiscard]] bool WriteOrOverwriteFile(const std::wstring& path,
-                                        std::span<const std::byte> data) {
+bool WriteOrOverwriteFile(const std::wstring& path,
+                          std::span<const std::byte> data) {
   HANDLE file = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr,
                             CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-  if (file == INVALID_HANDLE_VALUE)
+  if (file == INVALID_HANDLE_VALUE) {
     return false;
+  }
 
   DWORD bytes_written = 0;
   bool success = WriteFile(file, data.data(), static_cast<DWORD>(data.size()),
