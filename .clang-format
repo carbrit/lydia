@@ -1,1 +1,15 @@
 BasedOnStyle: Chromium
+SortIncludes: CaseSensitive
+IncludeCategories:
+  - Regex: '^<windows\.h>$'
+    Priority: 1
+    SortPriority: 1
+  - Regex: '^<.*\.h>'
+    Priority: 1
+    SortPriority: 2
+  - Regex: '^<.*>'
+    Priority: 2
+    SortPriority: 2
+  - Regex: '.*'
+    Priority: 3
+    SortPriority: 3
