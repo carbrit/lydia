@@ -26,6 +26,8 @@ class ScopedRegistryKey {
   HKEY key_;
 };
 
+}  // namespace
+
 [[nodiscard]] std::optional<std::wstring> GetHostExecutablePath() {
   wchar_t path[MAX_PATH];
   DWORD length = GetModuleFileNameW(nullptr, path, MAX_PATH);
@@ -35,8 +37,6 @@ class ScopedRegistryKey {
 
   return std::wstring(path, length);
 }
-
-}  // namespace
 
 bool SaveHostOriginalExecutablePath() {
   std::optional<std::wstring> path = GetHostExecutablePath();

@@ -9,9 +9,10 @@
 
 namespace lydia::host {
 
+[[nodiscard]] std::optional<std::wstring> GetHostExecutablePath();
+
 [[nodiscard]] bool SaveHostOriginalExecutablePath();
 [[nodiscard]] std::optional<std::wstring> GetHostOriginalExecutablePath();
-
 [[nodiscard]] bool IsHostOriginalExecutablePathSaved();
 
 }  // namespace lydia::host
