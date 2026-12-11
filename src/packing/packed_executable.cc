@@ -16,6 +16,7 @@ bool PackedExecutable::OverwriteOriginalHostExecutable() const {
   if (!path) {
     return false;
   }
+
   return base::WriteOrOverwriteFile(*path, file_.payload());
 }
 
